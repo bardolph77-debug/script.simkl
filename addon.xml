@@ -1,0 +1,29 @@
+<?xml version="1.0" encoding="UTF-8" standalone="yes"?>
+<addon id="script.simkl" name="Simkl" version="1.0.0" provider-name="Simkl">
+    <requires>
+        <import addon="xbmc.python" version="3.0.0"/>
+        <import addon="script.module.dateutil" version="2.8.1"/>
+    </requires>
+    <extension point="xbmc.python.script" library="defaultscript.py">
+        <provides>executable</provides>
+    </extension>
+    <extension point="xbmc.service" library="default.py" start="startup"/>
+    <extension point="xbmc.addon.metadata">
+        <platform>all</platform>
+        <license>GPL-2.0-only</license>
+        <website>https://simkl.com</website>
+        <source>https://github.com/simkl/script.simkl</source>
+        <summary lang="en_GB">TV and movie scrobbler for Simkl</summary>
+        <description lang="en_GB">Automatically scrobble all TV episodes and movies you are watching to Simkl! Keep a comprehensive history of everything you've watched and sync your Kodi library with your Simkl account.
+
+Features:
+- Automatic scrobbling of movies and TV shows
+- Two-way sync between Kodi and Simkl
+- Support for IMDB, TVDB, and TMDB IDs
+- Offline queue for when you're not connected</description>
+        <assets>
+            <icon>icon.png</icon>
+            <fanart>fanart.jpg</fanart>
+        </assets>
+    </extension>
+</addon>

@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<window type="dialog" id="1001">
+    <defaultcontrol always="true">102</defaultcontrol>
+    <coordinates>
+        <system>1</system>
+        <left>400</left>
+        <top>200</top>
+    </coordinates>
+    <controls>
+        <!-- Background -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>480</width>
+            <height>320</height>
+            <texture colordiffuse="CC000000">-</texture>
+        </control>
+        
+        <!-- Border -->
+        <control type="image">
+            <left>0</left>
+            <top>0</top>
+            <width>480</width>
+            <height>320</height>
+            <texture border="5" colordiffuse="FFE50914">-</texture>
+        </control>
+        
+        <!-- Title -->
+        <control type="label">
+            <left>20</left>
+            <top>20</top>
+            <width>440</width>
+            <height>40</height>
+            <label>Simkl Authentication</label>
+            <font>font_MainMenu</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+        </control>
+        
+        <!-- Instructions -->
+        <control type="label">
+            <left>20</left>
+            <top>70</top>
+            <width>440</width>
+            <height>30</height>
+            <label>Go to this URL:</label>
+            <font>font13</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+        </control>
+        
+        <!-- URL Label -->
+        <control type="label" id="101">
+            <left>20</left>
+            <top>100</top>
+            <width>440</width>
+            <height>30</height>
+            <label>https://simkl.com/pin</label>
+            <font>font13</font>
+            <textcolor>FFE50914</textcolor>
+            <align>center</align>
+        </control>
+        
+        <!-- Code Instructions -->
+        <control type="label">
+            <left>20</left>
+            <top>150</top>
+            <width>440</width>
+            <height>30</height>
+            <label>Enter this code:</label>
+            <font>font13</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+        </control>
+        
+        <!-- Code Label -->
+        <control type="label" id="100">
+            <left>20</left>
+            <top>180</top>
+            <width>440</width>
+            <height>50</height>
+            <label>XXXXXXXX</label>
+            <font>font_MainMenu</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <align>center</align>
+        </control>
+        
+        <!-- Cancel Button -->
+        <control type="button" id="102">
+            <left>170</left>
+            <top>260</top>
+            <width>140</width>
+            <height>40</height>
+            <label>Cancel</label>
+            <font>font13</font>
+            <textcolor>FFFFFFFF</textcolor>
+            <focusedcolor>FF000000</focusedcolor>
+            <align>center</align>
+            <aligny>center</aligny>
+            <texturefocus colordiffuse="FFE50914">-</texturefocus>
+            <texturenofocus colordiffuse="FF333333">-</texturenofocus>
+        </control>
+    </controls>
+</window>

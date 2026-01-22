@@ -1,0 +1,89 @@
+PS C:\code\simkl> Get-ChildItem -r
+
+    Directory: C:\code\simkl
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.57                __pycache__
+d----           11.1.2026    19.56                resources
+-a---           11.1.2026    19.49           1362 addon.xml
+-a---           11.1.2026    19.49            763 default.py
+-a---           11.1.2026    19.50            486 defaultscript.py
+
+    Directory: C:\code\simkl\resources
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.56                language
+d----           11.1.2026    19.57                lib
+d----           11.1.2026    19.56                skins
+-a---           11.1.2026    19.56           4407 settings.xml
+
+    Directory: C:\code\simkl\resources\language
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.56                resource.language.en_GB
+
+    Directory: C:\code\simkl\resources\language\resource.language.en_GB
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           11.1.2026    19.56           2580 strings.po
+
+    Directory: C:\code\simkl\resources\lib
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.57                __pycache__
+-a---           11.1.2026    19.50             69 __init__.py
+-a---           11.1.2026    19.55           1928 deviceAuthDialog.py
+-a---           11.1.2026    19.50            117 globals.py
+-a---           11.1.2026    19.50           1217 kodilogging.py
+-a---           11.1.2026    19.51           9366 kodiUtilities.py
+-a---           11.1.2026    19.56           2639 rating.py
+-a---           11.1.2026    19.55           4030 script.py
+-a---           11.1.2026    19.53           9372 scrobbler.py
+-a---           11.1.2026    19.53          11470 service.py
+-a---           11.1.2026    19.52          12940 simklapi.py
+-a---           11.1.2026    19.55           4578 sqlitequeue.py
+-a---           11.1.2026    19.54           6389 sync.py
+-a---           11.1.2026    19.51           4704 utilities.py
+
+    Directory: C:\code\simkl\resources\lib\__pycache__
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           11.1.2026    19.57           8861 kodiUtilities.cpython-313.pyc
+-a---           11.1.2026    19.57           9997 scrobbler.cpython-313.pyc
+-a---           11.1.2026    19.57          16387 service.cpython-313.pyc
+-a---           11.1.2026    19.57          13770 simklapi.cpython-313.pyc
+-a---           11.1.2026    19.57           7166 sync.cpython-313.pyc
+-a---           11.1.2026    19.57           6201 utilities.cpython-313.pyc
+
+    Directory: C:\code\simkl\resources\skins
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.56                Default
+
+    Directory: C:\code\simkl\resources\skins\Default
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+d----           11.1.2026    19.56                720p
+
+    Directory: C:\code\simkl\resources\skins\Default\720p
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           11.1.2026    19.56           3317 script-simkl-DeviceAuthDialog.xml
+
+    Directory: C:\code\simkl\__pycache__
+
+Mode                 LastWriteTime         Length Name
+----                 -------------         ------ ----
+-a---           11.1.2026    19.57           1255 default.cpython-313.pyc
+-a---           11.1.2026    19.57            816 defaultscript.cpython-313.pyc
+
+PS C:\code\simkl>

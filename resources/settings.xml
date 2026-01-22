@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<settings version="2">
+    <section id="main">
+        <category id="account" label="Account">
+            <group id="1">
+                <setting id="username" type="string" label="Username" default="">
+                    <level>0</level>
+                    <default></default>
+                    <control type="label" format="string"/>
+                </setting>
+                <setting id="auth_button" type="action" label="Authenticate with Simkl">
+                    <level>0</level>
+                    <control type="button"/>
+                    <data>RunScript(script.simkl,action=auth)</data>
+                </setting>
+                <setting id="logout_button" type="action" label="Log out">
+                    <level>0</level>
+                    <control type="button"/>
+                    <data>RunScript(script.simkl,action=logout)</data>
+                </setting>
+            </group>
+        </category>
+        
+        <category id="scrobbling" label="Scrobbling">
+            <group id="1">
+                <setting id="scrobble_enabled" type="boolean" label="Enable scrobbling" default="true">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="scrobble_movie" type="boolean" label="Scrobble movies" default="true">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                    <dependencies>
+                        <dependency type="enable" setting="scrobble_enabled">true</dependency>
+                    </dependencies>
+                </setting>
+                <setting id="scrobble_episode" type="boolean" label="Scrobble TV episodes" default="true">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                    <dependencies>
+                        <dependency type="enable" setting="scrobble_enabled">true</dependency>
+                    </dependencies>
+                </setting>
+            </group>
+        </category>
+        
+        <category id="sync" label="Sync">
+            <group id="1">
+                <setting id="sync_on_update" type="boolean" label="Sync on library update" default="true">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="sync_watched_from_simkl" type="boolean" label="Sync watched status from Simkl to Kodi" default="true">
+                    <level>0</level>
+                    <default>true</default>
+                    <control type="toggle"/>
+                </setting>
+                <setting id="sync_button" type="action" label="Sync now">
+                    <level>0</level>
+                    <control type="button"/>
+                    <data>RunScript(script.simkl,action=sync)</data>
+                </setting>
+            </group>
+        </category>
+        
+        <category id="advanced" label="Advanced">
+            <group id="1">
+                <setting id="startup_delay" type="integer" label="Startup delay (seconds)" default="0">
+                    <level>1</level>
+                    <default>0</default>
+                    <constraints>
+                        <minimum>0</minimum>
+                        <maximum>60</maximum>
+                        <step>1</step>
+                    </constraints>
+                    <control type="slider" format="integer"/>
+                </setting>
+                <setting id="debug" type="boolean" label="Enable debug logging" default="false">
+                    <level>1</level>
+                    <default>false</default>
+                    <control type="toggle"/>
+                </setting>
+            </group>
+            <group id="2">
+                <setting id="access_token" type="string" visible="false">
+                    <level>3</level>
+                    <default></default>
+                    <control type="edit" format="string" hidden="true"/>
+                </setting>
+            </group>
+        </category>
+    </section>
+</settings>
