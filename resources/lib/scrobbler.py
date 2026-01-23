@@ -90,9 +90,15 @@ class Scrobbler:
         """
         ids = utilities.extract_ids_from_kodi(video_info)
         
+        # Fallback: Try Simkl search if no IDs found but we have title
         if not ids:
-            # Try to lookup by title
-            logger.warning("No IDs found for media, falling back to title lookup")
+            title = video_info.get('title') or video_info.get('showtitle')
+            if title:
+                logger.debug(f"No IDs found, trying Simkl search for: {title}")
+                ids = self._lookup_ids_from_simkl(video_info, media_type)
+        
+        if not ids:
+            logger.warning("No IDs found for media, cannot scrobble")
             return None
         
         if media_type == 'movie':
@@ -116,6 +122,49 @@ class Scrobbler:
             }
         
         return None
+    
+    def _lookup_ids_from_simkl(self, video_info, media_type):
+        """
+        Lookup IDs from Simkl search API using title and year.
+        
+        Args:
+            video_info: dict with 'title' and optionally 'year' or 'showtitle'
+            media_type: 'movie' or 'episode'
+        
+        Returns:
+            dict with IDs or empty dict
+        """
+        try:
+            if media_type == 'movie':
+                query = video_info.get('title', '')
+                search_type = 'movie'
+            else:
+                query = video_info.get('showtitle', '') or video_info.get('title', '')
+                search_type = 'tv'
+            
+            if not query:
+                return {}
+            
+            # Add year to query for better matching
+            year = video_info.get('year')
+            if year:
+                query = f"{query} {year}"
+            
+            results = self.api.search(query, media_type=search_type)
+            
+            if results and len(results) > 0:
+                # Take the first result
+                first_result = results[0]
+                ids = first_result.get('ids', {})
+                if ids:
+                    logger.debug(f"Found Simkl match: {first_result.get('title')} - ids={ids}")
+                    return ids
+            
+            return {}
+            
+        except Exception as e:
+            logger.debug(f"Simkl search failed: {e}")
+            return {}
     
     def _scrobble(self, action):
         """

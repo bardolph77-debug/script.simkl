@@ -108,7 +108,8 @@ class SimklPlayer(xbmc.Player):
         elif item_type == 'episode':
             return self._get_episode_info(item)
         
-        return None
+        # Fallback: Try to get info from plugin:// streams (Fen, Umbrella, etc.)
+        return self._get_plugin_stream_info()
     
     def _get_movie_info(self, item):
         """Extract movie info."""
@@ -155,6 +156,121 @@ class SimklPlayer(xbmc.Player):
             'tvshowid': tvshow_id,
             'episodeid': episode_id
         }
+    
+    def _get_plugin_stream_info(self):
+        """
+        Extract video info from plugin:// streams using InfoTagVideo.
+        
+        This enables scrobbling for streaming addons like Fen, Umbrella, Seren, etc.
+        """
+        try:
+            playing_file = self.getPlayingFile()
+            
+            # Only process plugin:// URLs
+            if not playing_file.startswith('plugin://'):
+                logger.debug(f"Not a plugin stream: {playing_file[:50]}")
+                return None
+            
+            logger.debug(f"Detected plugin stream: {playing_file[:80]}")
+            
+            # Get InfoTagVideo for metadata
+            info_tag = self.getVideoInfoTag()
+            if not info_tag:
+                logger.debug("No InfoTagVideo available")
+                return None
+            
+            # Extract available IDs from InfoLabels and InfoTag
+            ids = self._extract_plugin_ids(info_tag)
+            
+            # Get metadata
+            media_type = info_tag.getMediaType()  # 'movie', 'episode', 'tvshow'
+            title = info_tag.getTitle()
+            year = info_tag.getYear()
+            
+            # For episodes
+            season = info_tag.getSeason()
+            episode = info_tag.getEpisode()
+            show_title = info_tag.getTVShowTitle()
+            
+            logger.debug(f"Plugin metadata: type={media_type}, title={title}, "
+                        f"show={show_title}, S{season}E{episode}, ids={ids}")
+            
+            # Determine type based on available info
+            # Priority: explicit mediaType > has show info > default to movie
+            is_episode = (media_type == 'episode' or 
+                         (show_title and season is not None and season >= 0))
+            
+            if is_episode and show_title:
+                return {
+                    'type': 'episode',
+                    'title': title or '',
+                    'showtitle': show_title,
+                    'season': season if season >= 0 else None,
+                    'episode': episode if episode >= 0 else None,
+                    'runtime': info_tag.getDuration(),
+                    'uniqueid': ids,
+                    'from_plugin': True
+                }
+            elif title:
+                return {
+                    'type': 'movie',
+                    'title': title,
+                    'year': year if year > 0 else None,
+                    'runtime': info_tag.getDuration(),
+                    'uniqueid': ids,
+                    'imdbnumber': ids.get('imdb', ''),
+                    'from_plugin': True
+                }
+            
+            logger.debug("Could not determine media type from plugin stream")
+            return None
+            
+        except Exception as e:
+            logger.debug(f"Could not get plugin stream info: {e}")
+            return None
+    
+    def _extract_plugin_ids(self, info_tag):
+        """
+        Extract external IDs from InfoTagVideo or InfoLabels.
+        
+        Popular addons like Fen, Umbrella, Seren set these IDs which we can use
+        for accurate Simkl matching.
+        """
+        ids = {}
+        
+        # Method 1: InfoTagVideo.getUniqueID() (Kodi 20+)
+        try:
+            for id_type in ['imdb', 'tmdb', 'tvdb']:
+                value = info_tag.getUniqueID(id_type)
+                if value:
+                    ids[id_type] = str(value)
+        except Exception:
+            pass
+        
+        # Method 2: InfoLabels (compatibility with more addons)
+        label_map = {
+            'imdb': ['VideoPlayer.IMDBNumber', 'ListItem.IMDBNumber'],
+            'tmdb': ['VideoPlayer.UniqueID(tmdb)', 'ListItem.Property(tmdb_id)', 
+                     'ListItem.Property(tmdb)'],
+            'tvdb': ['VideoPlayer.UniqueID(tvdb)', 'ListItem.Property(tvdb_id)',
+                     'ListItem.Property(tvdb)'],
+        }
+        
+        for id_type, labels in label_map.items():
+            if id_type not in ids or not ids[id_type]:
+                for label in labels:
+                    value = xbmc.getInfoLabel(label)
+                    if value and value != '-1':
+                        ids[id_type] = str(value)
+                        break
+        
+        # Clean up IMDB ID format
+        if 'imdb' in ids and not ids['imdb'].startswith('tt'):
+            # Some addons store just the number
+            if ids['imdb'].isdigit():
+                ids['imdb'] = f"tt{ids['imdb'].zfill(7)}"
+        
+        return ids
 
 
 class SimklMonitor(xbmc.Monitor):
